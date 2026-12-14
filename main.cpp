@@ -37,7 +37,7 @@ int main(int argc, char* argv[]) {
     lua_State* L = luaL_newstate();
     luaL_openlibs(L);
 
-    if (luaL_loadfile(L, argv[1]) != LUA_OK) {
+    if (luaL_loadfile(L, argv[1]) != 0) {
         std::cerr << "[!] Loi load file: " << lua_tostring(L, -1) << "\n";
         lua_close(L);
         return 1;
