@@ -55,7 +55,7 @@ int main(int argc, char* argv[]) {
 
     std::stringstream lua_out;
     lua_out << "-- Compiled & Obfuscated by TUANKIET C++ COMPILER\n";
-    lua_out << "-- Bo TuanKiet 👹\n\n";
+    lua_out << "-- Bo TuanKiet\n\n";
     lua_out << "local _K = " << (int)xor_key << "\n";
     lua_out << "local _D = {\n";
 
@@ -89,7 +89,7 @@ for i = 1, #_B, 2 do
     local _H = tonumber(string.sub(_B, i, i+1), 16)
     _S = _S .. string.char(bit32.bxor(_H, _K))
 end
-print("Bo TuanKiet 👹")
+print("Bo TuanKiet")
 local _F, _E = loadstring(_S)
 if _F then _F() else warn("Loi giai ma: " .. tostring(_E)) end
 )";
