@@ -7,9 +7,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        g++ \
-       lua5.1 \
-       liblua5.1-0-dev \
-       pkg-config \
        python3 \
        python3-pip \
        ca-certificates \
@@ -21,7 +18,7 @@ COPY requirements.txt .
 RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt
 
 COPY main.cpp .
-RUN g++ -std=c++17 -O2 main.cpp -o obfuscator -I/usr/include/lua5.1 -llua5.1 \
+RUN g++ -std=c++17 -O2 main.cpp -o obfuscator \
     && chmod 755 obfuscator
 
 COPY app.py .
