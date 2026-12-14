@@ -44,7 +44,7 @@ int main(int argc, char* argv[]) {
     }
 
     std::string bytecode;
-    lua_dump(L, writer, &bytecode, 0);
+    lua_dump(L, writer, &bytecode);
     lua_close(L);
 
     std::mt19937 rng(static_cast<unsigned int>(std::time(nullptr)));
