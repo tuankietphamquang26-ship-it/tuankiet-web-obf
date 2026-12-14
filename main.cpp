@@ -1,4 +1,4 @@
-// main.cpp - TUANKIET 3-LAYER HIDDEN LOADSTRING COMPILER (Delta X)
+// main.cpp - TUANKIET C++ 3-LAYER MATH JUNK COMPILER (Delta X)
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -7,12 +7,14 @@
 #include <sstream>
 #include <ctime>
 
+// Hàm XOR
 std::string encrypt_xor(const std::string& data, unsigned char key) {
     std::string result = data;
     for (size_t i = 0; i < data.size(); ++i) result[i] ^= key;
     return result;
 }
 
+// Hàm Base64 Encode
 std::string base64_encode(const std::string& in) {
     static const std::string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     std::string out;
@@ -55,7 +57,7 @@ int main(int argc, char* argv[]) {
     std::string xored1 = encrypt_xor(content, key1);
     std::string b64_str1 = base64_encode(xored1);
 
-    // --- LỚP 2: XOR(K2) + Math Junk ---
+    // --- LỚP 2: XOR(K2) + MATH JUNK ---
     std::string xored2 = encrypt_xor(b64_str1, key2);
     std::stringstream layer2_code;
     layer2_code << "local _D={";
@@ -67,6 +69,7 @@ int main(int argc, char* argv[]) {
             unsigned char b = static_cast<unsigned char>(xored2[j]);
             int a = dist(rng) % 90 + 10;
             if (j > i) layer2_code << ",";
+            // TOÁN RÁC ĐÂY: (((a+1)-a)*b/1)
             layer2_code << "(((" << a << "+1)-" << a << ")*" << (int)b << "/1)";
         }
         layer2_code << "}";
@@ -81,7 +84,7 @@ int main(int argc, char* argv[]) {
 
     // --- SINH FILE LUA HOÀN CHỈNH (1 DÒNG) ---
     std::stringstream out_code;
-    out_code << "-- Bo TuanKiet | 3-LAYER VM\n";
+    out_code << "-- Bo TuanKiet | 3-LAYER MATH JUNK\n";
     out_code << "local _K3=" << (int)key3 << ";local _B3=\"" << b64_str3 << "\";";
     out_code << "local _T3={};for i=1,#_B3 do local c=_B3:sub(i,i);local v=c:byte();"
              << "if v>=65 and v<=90 then v=v-65 elseif v>=97 and v<=122 then v=v-71 "
@@ -90,14 +93,14 @@ int main(int argc, char* argv[]) {
              << "if v>=0 then table.insert(_T3,v) end end;"
              << "local _O3={};local _P=0;local _Q=0;for i=1,#_T3 do _Q=_Q*64+_T3[i];_P=_P+6;"
              << "if _P>=8 then _P=_P-8;local c=math.floor(_Q/2^_P)%256;"
-             << "table.insert(_O3,string.char(bit32.bxor(c,_K3)));_Q=_Q%2^_P end end;";
-    out_code << "local _L2=table.concat(_O3);";
+             << "table.insert(_O3,string.char(bit32.bxor(c,_K3)));_Q=_Q%2^_P end end;"
+             << "local _L2=table.concat(_O3);";
     
-    // Hàm load ẩn danh
+    // Ẩn loadstring
     out_code << "local _ENV=getfenv();local _LS=_ENV[\"load\"..\"string\"];";
     out_code << "local _F2,_E2=_LS(_L2);if not _F2 then warn(\"L2_ERR:\"..tostring(_E2)) return end;_F2();";
     
-    // Phần giải mã lớp 2 sau khi _F2 chạy (dùng biến toàn cục _G._D, _G._K1, _G._K2)
+    // Giải mã Lớp 2 sau khi _F2 chạy (dùng _G._D, _G._K1, _G._K2)
     out_code << "local _D=_G._D;local _K1=_G._K1;local _K2=_G._K2;";
     out_code << "local _B=\"\";for _,C in ipairs(_D) do for i=1,#C do _B=_B..string.char(C[i]) end end;";
     out_code << "local _B1={};for i=1,#_B do _B1[i]=string.char(bit32.bxor(_B:byte(i),_K2)) end;";
@@ -121,6 +124,6 @@ int main(int argc, char* argv[]) {
     out << out_code.str();
     out.close();
 
-    std::cout << "[+] Hoan tat! File 3-Layer luu tai: " << argv[2] << "\n";
+    std::cout << "[+] Hoan tat! File 3-Layer Math Junk luu tai: " << argv[2] << "\n";
     return 0;
 }
